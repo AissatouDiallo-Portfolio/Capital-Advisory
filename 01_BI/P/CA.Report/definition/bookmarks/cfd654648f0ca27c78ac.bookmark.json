@@ -1,0 +1,51 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.0.0/schema.json",
+  "name": "cfd654648f0ca27c78ac",
+  "displayName": "Réinitialiser · CapitalAdvisory",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "bb90c8c57d9aee41a48b",
+      "591a7d32e610fefe47a6"
+    ],
+    "suppressActiveSection": true,
+    "suppressData": false,
+    "suppressDisplay": true
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "b00a3519b9f4577448bd",
+    "sections": {
+      "b00a3519b9f4577448bd": {
+        "visualContainers": {
+          "bb90c8c57d9aee41a48b": {
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "remove": [
+                  {
+                    "object": "general",
+                    "property": "filter"
+                  }
+                ]
+              }
+            }
+          },
+          "591a7d32e610fefe47a6": {
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "remove": [
+                  {
+                    "object": "general",
+                    "property": "filter"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

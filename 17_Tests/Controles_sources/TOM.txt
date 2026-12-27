@@ -1,0 +1,8 @@
+Aissatou Diallo / Capital Advisory / Archive des contrôles V2
+
+Microsoft.AnalysisServices.Tabular.Database DeserializeDatabase(System.String, Microsoft.AnalysisServices.Tabular.DeserializeOptions, Microsoft.AnalysisServices.CompatibilityMode)
+CapitalAdvisory 7 6 4
+measures 48
+refs [('Operations', 'Calendrier'), ('Operations', 'Entite'), ('Operations', 'Categorie'), ('Revue', 'Calendrier'), ('Revue', 'Entite'), ('Revue', 'Categorie')]
+[('Lecture_France', 1), ('Lecture_Allemagne', 1), ('Lecture_Italie', 1), ('Lecture_Benelux', 1)]
+TMDL ok 7 48

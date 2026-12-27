@@ -1,0 +1,32 @@
+﻿Table;Champ;Type;Visibilité;Définition
+Calendrier;Date;dateTime;Visible;Clé quotidienne
+Calendrier;Exercice;int64;Visible;Année civile
+Calendrier;Trimestre;string;Visible;Trimestre civil
+Calendrier;MoisNo;int64;Masqué;Ordre calendaire du mois
+Calendrier;Mois;string;Visible;Nom du mois
+Calendrier;Periode;string;Visible;Mois au format AAAA-MM
+Calendrier;Semestre;string;Visible;S1 ou S2
+Entite;Groupe;string;Visible;Marché
+Categorie;Famille;string;Visible;Gamme
+Levier;Valeur;double;Visible;CMPC (%)
+Hypothese;Valeur;double;Visible;Croissance (%)
+Operations;DateMois;dateTime;Masqué;Mois civil, date de rattachement
+Operations;ID;int64;Visible;Identifiant unique après dédoublonnage
+Operations;Groupe;string;Masqué;Marché · France, Allemagne, Italie, Benelux
+Operations;Famille;string;Masqué;Gamme · Lentilles, Capteurs, Objectifs
+Operations;Alertes;int64;Masqué;Retards parmi les 200 règlements précédents du compte
+Operations;Delai;int64;Masqué;Délai contractuel en jours
+Operations;Litiges;int64;Masqué;Litiges passés par client
+Operations;ClientAge;int64;Masqué;Années de relation
+Operations;Cible;int64;Masqué;Retard de paiement supérieur à 45 jours après échéance, 1 si oui, 0 sinon
+Operations;CA;int64;Masqué;Ventes facturées en €
+Operations;EBITDA;int64;Masqué;Contribution à l’EBITDA en €
+Operations;Retard;int64;Masqué;Montant des factures payées avec plus de 45 jours de retard en €
+Revue;ID;int64;Masqué;Clé de la ligne de test
+Revue;DateMois;dateTime;Masqué;Mois du test
+Revue;Groupe;string;Masqué;Marché
+Revue;Famille;string;Masqué;Gamme
+Revue;Incident;int64;Masqué;Résultat constaté pour la cible
+Revue;Methode;string;Visible;Algorithme comparé
+Revue;Note;double;Masqué;Probabilité estimée avant observation
+Revue;Objet;string;Masqué;Cible principale ou paiement

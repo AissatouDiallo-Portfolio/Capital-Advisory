@@ -1,0 +1,19 @@
+Aissatou Diallo / Capital Advisory / Archive des contrôles V2
+
+CapitalAdvisory
+10368 observations acceptées, 32 rejets.
+       Jeu     Modele Cible  Population  Positifs  Examines  Detectes  Precision  Rappel     AP    AUC  Brier  Retenu
+Validation Logistique Cible        1944       211       195        60     0.3077  0.2844 0.2795 0.7532 0.0882       1
+      Test Logistique Cible        2592       243       260        77     0.2962  0.3169 0.2641 0.7529 0.0775       1
+Validation   Gradient Cible        1944       211       195        52     0.2667  0.2464 0.2450 0.7362 0.0905       0
+      Test   Gradient Cible        2592       243       260        71     0.2731  0.2922 0.2281 0.7133 0.0804       0
+Validation   Neurones Cible        1944       211       195        53     0.2718  0.2512 0.2301 0.7184 0.0933       0
+      Test   Neurones Cible        2592       243       260        56     0.2154  0.2305 0.1810 0.7033 0.0820       0
+Collecte de 48 lots, nettoyage, scores, évaluations et agrégats reproduits.
+Rejet, doublon contradictoire et huit contrôles SQL conformes.
+Cible AP 0.18103 écart maximal 4.999271677186279e-09
+Scénario de référence, valeur brute 35580531.97009164
+Concordance du scénario SQL avec le résultat enregistré du classeur.
+Contrôles terminés.
+
+240 scénarios SQL concordants avec le détail, quatre cas invalides sans résultat.

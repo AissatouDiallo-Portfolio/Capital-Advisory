@@ -1,0 +1,14 @@
+﻿Champ,Description
+ID,Identifiant unique après dédoublonnage
+Mois,Mois de référence au format AAAA-MM
+Groupe,"Marché · France, Allemagne, Italie, Benelux"
+Famille,"Gamme · Lentilles, Capteurs, Objectifs"
+Alertes,Retards parmi les 200 règlements précédents du compte
+Cible,"Retard de paiement supérieur à 45 jours après échéance, 1 si oui, 0 sinon"
+Nombre,Effectif de la cellule mensuelle
+Delai,Délai contractuel en jours
+Litiges,Litiges passés par client
+ClientAge,Années de relation
+CA,Ventes facturées en €
+EBITDA,Contribution à l’EBITDA en €
+Retard,Montant des factures payées avec plus de 45 jours de retard en €

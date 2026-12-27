@@ -1,0 +1,5 @@
+﻿Rôle;Droit modèle;Table;Condition
+Lecture_France;read;Entite;"'Entite'[Groupe] = ""France"""
+Lecture_Allemagne;read;Entite;"'Entite'[Groupe] = ""Allemagne"""
+Lecture_Italie;read;Entite;"'Entite'[Groupe] = ""Italie"""
+Lecture_Benelux;read;Entite;"'Entite'[Groupe] = ""Benelux"""

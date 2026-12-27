@@ -1,0 +1,52 @@
+﻿Table;Groupe;Indicateur;Interprétation;Format;DAX
+Operations;01 Activité;Marge EBITDA;Rapport pondéré. Contribution à l’EBITDA en € / Ventes facturées en €.;"0.00%;-0.00%;0.00%";DIVIDE(SUM('Operations'[EBITDA]),SUM('Operations'[CA]))
+Operations;01 Activité;Chiffre d’affaires;Ventes facturées en €;"#,0 ""€"";-#,0 ""€"";0 ""€""";SUM('Operations'[CA])
+Operations;01 Activité;EBITDA total;Contribution à l’EBITDA en €;"#,0 ""€"";-#,0 ""€"";0 ""€""";SUM('Operations'[EBITDA])
+Operations;01 Activité;Factures tardives;Rapport pondéré. Retard de paiement supérieur à 45 jours après échéance, 1 si oui, 0 sinon / Effectif de la cellule mensuelle.;"0.00%;-0.00%;0.00%";DIVIDE(SUM('Operations'[Cible]),COUNTROWS('Operations'))
+Operations;01 Activité;Factures;Effectif de la cellule mensuelle;#,0;COUNTROWS('Operations')
+Operations;01 Activité;Retards;Retard de paiement supérieur à 45 jours après échéance, 1 si oui, 0 sinon;#,0;SUM('Operations'[Cible])
+Operations;01 Activité;Créances tardives;Montant des factures payées avec plus de 45 jours de retard en €;"#,0 ""€"";-#,0 ""€"";0 ""€""";SUM('Operations'[Retard])
+Operations;01 Activité;Part du CA tardif;Rapport pondéré. Montant des factures payées avec plus de 45 jours de retard en € / Ventes facturées en €.;"0.00%;-0.00%;0.00%";DIVIDE(SUM('Operations'[Retard]),SUM('Operations'[CA]))
+Operations;02 Périmètre;Volume étudié;Effectif du périmètre visible.;#,0;COUNTROWS('Operations')
+Operations;02 Périmètre;Cas observés;Retard de paiement supérieur à 45 jours après échéance.;#,0;SUM('Operations'[Cible])
+Operations;02 Périmètre;Fréquence des alertes;Retards parmi les 200 règlements précédents du compte.;"0.00%;-0.00%;0.00%";DIVIDE(SUM('Operations'[Alertes]),200*[Volume étudié])
+Operations;02 Périmètre;Part de volume;Part du sous-groupe parmi les groupes visibles.;"0.00%;-0.00%;0.00%";DIVIDE([Volume étudié],CALCULATE([Volume étudié],ALLSELECTED('Entite'[Groupe])))
+Operations;02 Périmètre;Statut de la ligne;Uniquement pour une observation isolée.;;"IF(HASONEVALUE('Operations'[ID]),IF([Cas observés]=1,""Cas constaté"",""Sans incident""))"
+Operations;03 Évolution;Référence N-1;Même période un an plus tôt. Vide sans année unique ou sans historique.;"0.00%;-0.00%;0.00%";IF(HASONEVALUE('Calendrier'[Exercice]),CALCULATE([Marge EBITDA],SAMEPERIODLASTYEAR('Calendrier'[Date])))
+Operations;03 Évolution;Évolution en points;Variation du ratio principal en points.;"0.00 ""pt"";-0.00 ""pt"";0.00 ""pt""";IF(NOT ISBLANK([Référence N-1]) && NOT ISBLANK([Marge EBITDA]),100*([Marge EBITDA]-[Référence N-1]))
+Operations;03 Évolution;Cumul annuel;Ratio recalculé depuis janvier sur les totaux.;"0.00%;-0.00%;0.00%";IF(HASONEVALUE('Calendrier'[Exercice]),TOTALYTD([Marge EBITDA],'Calendrier'[Date]))
+Operations;03 Évolution;Sur douze mois;Ratio pondéré sur les douze derniers mois complets.;"0.00%;-0.00%;0.00%";VAR FinMois = MAX('Calendrier'[Date]) RETURN IF(FinMois>=DATE(2022,12,31),CALCULATE([Marge EBITDA],REMOVEFILTERS('Calendrier'),DATESINPERIOD('Calendrier'[Date],FinMois,-12,MONTH)))
+Operations;03 Évolution;Moyenne des mois;Chaque mois observé pèse le même poids.;"0.00%;-0.00%;0.00%";AVERAGEX(VALUES('Calendrier'[Periode]),[Marge EBITDA])
+Operations;03 Évolution;Rang de priorité;Les groupes à examiner en premier ont un rang proche de 1.;#,0;IF(ISINSCOPE('Entite'[Groupe]),RANKX(ALLSELECTED('Entite'[Groupe]),[Marge EBITDA], , ASC,DENSE))
+Operations;04 Simulation;Valeur A;CMPC (%). Valeur de repli si aucun choix unique.;0.00;SELECTEDVALUE('Levier'[Valeur],10)
+Operations;04 Simulation;Valeur B;Croissance (%). Valeur de repli si aucun choix unique.;0.00;SELECTEDVALUE('Hypothese'[Valeur],2)
+Operations;04 Simulation;Flux de base;Flux normatif sur une année complète. Impôt à 25 %, amortissements à 3 %, investissement net à 1 % et BFR à 12 % des ventes.;"#,0 ""€"";-#,0 ""€"";0 ""€""";IF(HASONEVALUE('Calendrier'[Exercice]) && DISTINCTCOUNT('Calendrier'[Periode])=12,([EBITDA total]-0.03*[Chiffre d’affaires])*0.75-0.01*[Chiffre d’affaires]-[Chiffre d’affaires]*0.12*(1-1/1.045))
+Operations;04 Simulation;Flux actualisés;Somme des flux actualisés sur cinq ans à croissance de 4,5 %.;"#,0 ""€"";-#,0 ""€"";0 ""€""";VAR BaseFlux = [Flux de base] VAR CoutCapital = [Valeur A]/100 RETURN IF(NOT ISBLANK(BaseFlux),SUMX(GENERATESERIES(1,5,1),BaseFlux*POWER(1.045/(1+CoutCapital),[Value])))
+Operations;04 Simulation;Terminale actualisée;Valeur terminale actualisée. Le coût du capital doit excéder la croissance perpétuelle.;"#,0 ""€"";-#,0 ""€"";0 ""€""";VAR WaccTaux = [Valeur A]/100 VAR Perpetuite = [Valeur B]/100 RETURN IF(WaccTaux>Perpetuite,DIVIDE([Flux de base]*POWER(1.045,5)*(1+Perpetuite),(WaccTaux-Perpetuite)*POWER(1+WaccTaux,5)))
+Operations;04 Simulation;Valeur entreprise;Valeur sur le périmètre filtré avant déduction de dette.;"#,0 ""€"";-#,0 ""€"";0 ""€""";IF(NOT ISBLANK([Terminale actualisée]),[Flux actualisés]+[Terminale actualisée])
+Operations;04 Simulation;Valeur des titres;La dette nette est globale. Les fonds propres ne se calculent que sur la totalité du périmètre annuel.;"#,0 ""€"";-#,0 ""€"";0 ""€""";IF(NOT ISBLANK([Valeur entreprise]) && DISTINCTCOUNT('Entite'[Groupe])=4 && DISTINCTCOUNT('Categorie'[Famille])=3 && [Volume étudié]=2592,[Valeur entreprise]-5500000)
+Operations;04 Simulation;Poids de la terminale;Exposition de la valorisation aux hypothèses de long terme.;"0.00%;-0.00%;0.00%";DIVIDE([Terminale actualisée],[Valeur entreprise])
+Revue;05 Revue;Population notée;Effectif de la méthode en 2025.;#,0;IF(HASONEVALUE('Revue'[Methode]) && HASONEVALUE('Revue'[Objet]),COUNTROWS('Revue'))
+Revue;05 Revue;Cas positifs;Cas observés dans cet échantillon.;#,0;IF(HASONEVALUE('Revue'[Methode]) && HASONEVALUE('Revue'[Objet]),SUM('Revue'[Incident]))
+Revue;05 Revue;Taille de file;Le plafond reste limité aux observations visibles.;#,0;IF(HASONEVALUE('Revue'[Methode]) && HASONEVALUE('Revue'[Objet]),IF([Population notée]>0,MIN(260,[Population notée])))
+Revue;05 Revue;Cas trouvés;Tri local par probabilité décroissante puis ID croissant après filtrage.;#,0;IF(HASONEVALUE('Revue'[Methode]) && HASONEVALUE('Revue'[Objet]),VAR NbPlaces = [Taille de file] RETURN IF(NbPlaces>0,SUMX(TOPN(NbPlaces,'Revue','Revue'[Note],DESC,'Revue'[ID],ASC),'Revue'[Incident])))
+Revue;05 Revue;Précision;Rapport entre détections et contrôles.;"0.00%;-0.00%;0.00%";IF(HASONEVALUE('Revue'[Methode]) && HASONEVALUE('Revue'[Objet]),DIVIDE([Cas trouvés],[Taille de file]))
+Revue;05 Revue;Rappel;Proportion de tous les cas réels détectés.;"0.00%;-0.00%;0.00%";IF(HASONEVALUE('Revue'[Methode]) && HASONEVALUE('Revue'[Objet]),DIVIDE([Cas trouvés],[Cas positifs]))
+Revue;05 Revue;Fausses alertes;Contrôles qui ne révèlent aucun cas.;#,0;IF(HASONEVALUE('Revue'[Methode]) && HASONEVALUE('Revue'[Objet]),[Taille de file]-[Cas trouvés])
+Revue;05 Revue;Brier;Erreur quadratique moyenne de probabilité. Une valeur basse est préférable.;0.0000;IF(HASONEVALUE('Revue'[Methode]) && HASONEVALUE('Revue'[Objet]),AVERAGEX('Revue',POWER('Revue'[Note]-'Revue'[Incident],2)))
+Revue;05 Revue;Population retenue;Méthode retenue sur la précision moyenne de validation. Logistique.;#,0;"CALCULATE([Population notée],'Revue'[Methode]=""Logistique"",'Revue'[Objet]=""Principal"")"
+Revue;05 Revue;Détections retenues;Méthode retenue sur la précision moyenne de validation. Logistique.;#,0;"CALCULATE([Cas trouvés],'Revue'[Methode]=""Logistique"",'Revue'[Objet]=""Principal"")"
+Revue;05 Revue;Précision du modèle;Méthode retenue sur la précision moyenne de validation. Logistique.;"0.00%;-0.00%;0.00%";"CALCULATE([Précision],'Revue'[Methode]=""Logistique"",'Revue'[Objet]=""Principal"")"
+Revue;05 Revue;Rappel du modèle;Méthode retenue sur la précision moyenne de validation. Logistique.;"0.00%;-0.00%;0.00%";"CALCULATE([Rappel],'Revue'[Methode]=""Logistique"",'Revue'[Objet]=""Principal"")"
+Revue;05 Revue;Taille retenue;Méthode retenue sur la précision moyenne de validation. Logistique.;#,0;"CALCULATE([Taille de file],'Revue'[Methode]=""Logistique"",'Revue'[Objet]=""Principal"")"
+Revue;05 Revue;Effectif test;Comparaison des méthodes sur la cible principale. Population notée.;#,0;"CALCULATE([Population notée],'Revue'[Objet]=""Principal"")"
+Revue;05 Revue;Revues;Comparaison des méthodes sur la cible principale. Taille de file.;#,0;"CALCULATE([Taille de file],'Revue'[Objet]=""Principal"")"
+Revue;05 Revue;Détectés;Comparaison des méthodes sur la cible principale. Cas trouvés.;#,0;"CALCULATE([Cas trouvés],'Revue'[Objet]=""Principal"")"
+Revue;05 Revue;Erreur Brier;Comparaison des méthodes sur la cible principale. Brier.;0.0000;"CALCULATE([Brier],'Revue'[Objet]=""Principal"")"
+Revue;05 Revue;Précision par méthode;Comparaison des méthodes sur la cible principale. Précision.;"0.00%;-0.00%;0.00%";"CALCULATE([Précision],'Revue'[Objet]=""Principal"")"
+Revue;05 Revue;Rappel par méthode;Comparaison des méthodes sur la cible principale. Rappel.;"0.00%;-0.00%;0.00%";"CALCULATE([Rappel],'Revue'[Objet]=""Principal"")"
+Revue;05 Revue;Détections mensuelles;Sélection indépendante de 22 observations au maximum par mois, reclassées dans le périmètre.;#,0;"IF(HASONEVALUE('Revue'[Methode]),
+   CALCULATE(SUMX(VALUES('Calendrier'[Periode]),
+       CALCULATE(SUMX(TOPN(22,'Revue','Revue'[Note],DESC,'Revue'[ID],ASC),'Revue'[Incident]))
+   ),'Revue'[Objet]=""Principal""))"
+Revue;05 Revue;Revue mensuelle retenue;Détections mensuelles de la méthode choisie sur la validation.;#,0;"CALCULATE([Détections mensuelles],'Revue'[Methode]=""Logistique"")"

@@ -1,0 +1,79 @@
+{
+  "i": 4,
+  "name": "Capital Advisory",
+  "sector": "Analyse financière",
+  "domain": "Valorisation par les flux de trésorerie",
+  "question": "Quel prix pour un fabricant d’optiques ?",
+  "group": "Marché",
+  "groups": [
+    "France",
+    "Allemagne",
+    "Italie",
+    "Benelux"
+  ],
+  "family": "Gamme",
+  "families": [
+    "Lentilles",
+    "Capteurs",
+    "Objectifs"
+  ],
+  "kpi": [
+    [
+      "Marge EBITDA",
+      "EBITDA",
+      "CA",
+      "%"
+    ],
+    [
+      "Chiffre d’affaires",
+      "CA",
+      "",
+      "€"
+    ],
+    [
+      "EBITDA",
+      "EBITDA",
+      "",
+      "€"
+    ],
+    [
+      "Factures tardives",
+      "Cible",
+      "Nombre",
+      "%"
+    ]
+  ],
+  "headers": [
+    "Diagnostic financier",
+    "Valorisation par les flux",
+    "Risque client",
+    "Factures et marge"
+  ],
+  "colors": [
+    "#432436",
+    "#935337",
+    "#E6B78A",
+    "#F9F3EA"
+  ],
+  "cible": "Retard de paiement supérieur à 45 jours après échéance",
+  "finding": "Le marché Italie affiche la marge la plus faible, à 16,6 % contre 19,2 % pour l’ensemble. Il faut vérifier la rentabilité de ses gammes.",
+  "title": "valeur des titres",
+  "inputs": [
+    "Coût du capital (%)",
+    "Croissance terminale (%)"
+  ],
+  "ranges": [
+    [
+      6,
+      16,
+      0.5,
+      10
+    ],
+    [
+      0,
+      4,
+      0.5,
+      2
+    ]
+  ]
+}

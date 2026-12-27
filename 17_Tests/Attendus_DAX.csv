@@ -1,0 +1,103 @@
+﻿Controle;Expression;Valeur
+Lignes nettoyées;[Volume étudié];10368
+Taille du calendrier;COUNTROWS('Calendrier');1461
+Lignes de scores;COUNTROWS('Revue');7776
+Marge EBITDA 2022;CALCULATE([Marge EBITDA], 'Calendrier'[Exercice] = 2022);0.1923924222518443
+Contrôle annuel 2022;CALCULATE([Cumul annuel], 'Calendrier'[Exercice] = 2022);0.1923924222518443
+Marge EBITDA 2023;CALCULATE([Marge EBITDA], 'Calendrier'[Exercice] = 2023);0.19104447413970332
+Contrôle annuel 2023;CALCULATE([Cumul annuel], 'Calendrier'[Exercice] = 2023);0.19104447413970332
+Marge EBITDA 2024;CALCULATE([Marge EBITDA], 'Calendrier'[Exercice] = 2024);0.19361674575862126
+Contrôle annuel 2024;CALCULATE([Cumul annuel], 'Calendrier'[Exercice] = 2024);0.19361674575862126
+Marge EBITDA 2025;CALCULATE([Marge EBITDA], 'Calendrier'[Exercice] = 2025);0.19195241214446424
+Contrôle annuel 2025;CALCULATE([Cumul annuel], 'Calendrier'[Exercice] = 2025);0.19195241214446424
+Premier exercice, N-1 vide;CALCULATE(IF(ISBLANK([Référence N-1]),1,0), 'Calendrier'[Exercice] = 2022);1
+Année précédente;CALCULATE([Référence N-1], 'Calendrier'[Exercice] = 2025);0.19361674575862126
+Variation en points;CALCULATE([Évolution en points], 'Calendrier'[Exercice] = 2025);-0.16643336141570209
+Douze mois glissants;CALCULATE([Sur douze mois], 'Calendrier'[Exercice] = 2025);0.19195241214446424
+France / volume;"CALCULATE([Volume étudié], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""France"")";648
+France / Marge EBITDA;"CALCULATE([Marge EBITDA], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""France"")";0.20236744431682627
+France / cas observés;"CALCULATE([Cas observés], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""France"")";55
+Allemagne / volume;"CALCULATE([Volume étudié], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Allemagne"")";648
+Allemagne / Marge EBITDA;"CALCULATE([Marge EBITDA], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Allemagne"")";0.20055426943994376
+Allemagne / cas observés;"CALCULATE([Cas observés], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Allemagne"")";38
+Italie / volume;"CALCULATE([Volume étudié], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Italie"")";648
+Italie / Marge EBITDA;"CALCULATE([Marge EBITDA], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Italie"")";0.16592960765467588
+Italie / cas observés;"CALCULATE([Cas observés], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Italie"")";100
+Benelux / volume;"CALCULATE([Volume étudié], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Benelux"")";648
+Benelux / Marge EBITDA;"CALCULATE([Marge EBITDA], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Benelux"")";0.19913196567345587
+Benelux / cas observés;"CALCULATE([Cas observés], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Benelux"")";50
+Lentilles / Marge EBITDA;"CALCULATE([Marge EBITDA], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Italie"", 'Categorie'[Famille] = ""Lentilles"")";0.14296703334952685
+Capteurs / Marge EBITDA;"CALCULATE([Marge EBITDA], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Italie"", 'Categorie'[Famille] = ""Capteurs"")";0.1681218796635391
+Objectifs / Marge EBITDA;"CALCULATE([Marge EBITDA], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Italie"", 'Categorie'[Famille] = ""Objectifs"")";0.18232474028349557
+2022 Tous Tous 10 / 2;CALCULATE([Valeur entreprise], 'Calendrier'[Exercice] = 2022, 'Levier'[Valeur] = 10, 'Hypothese'[Valeur] = 2);33962076.01042974
+Complément 2022 Tous Tous 10 / 2;CALCULATE([Valeur des titres], 'Calendrier'[Exercice] = 2022, 'Levier'[Valeur] = 10, 'Hypothese'[Valeur] = 2);28462076.01042974
+2022 Tous Tous 6 / 4;CALCULATE([Valeur entreprise], 'Calendrier'[Exercice] = 2022, 'Levier'[Valeur] = 6, 'Hypothese'[Valeur] = 4);127599028.43720657
+Complément 2022 Tous Tous 6 / 4;CALCULATE([Valeur des titres], 'Calendrier'[Exercice] = 2022, 'Levier'[Valeur] = 6, 'Hypothese'[Valeur] = 4);122099028.43720657
+2022 Tous Tous 16 / 0;CALCULATE([Valeur entreprise], 'Calendrier'[Exercice] = 2022, 'Levier'[Valeur] = 16, 'Hypothese'[Valeur] = 0);17752622.90297404
+Complément 2022 Tous Tous 16 / 0;CALCULATE([Valeur des titres], 'Calendrier'[Exercice] = 2022, 'Levier'[Valeur] = 16, 'Hypothese'[Valeur] = 0);12252622.90297404
+2022 Italie Lentilles 10 / 2;"CALCULATE([Valeur entreprise], 'Calendrier'[Exercice] = 2022, 'Entite'[Groupe] = ""Italie"", 'Categorie'[Famille] = ""Lentilles"", 'Levier'[Valeur] = 10, 'Hypothese'[Valeur] = 2)";1788957.8830784766
+Titres masqués 2022 Italie Lentilles 10 / 2;"CALCULATE(IF(ISBLANK([Valeur des titres]),1,0), 'Calendrier'[Exercice] = 2022, 'Entite'[Groupe] = ""Italie"", 'Categorie'[Famille] = ""Lentilles"", 'Levier'[Valeur] = 10, 'Hypothese'[Valeur] = 2)";1
+2022 Italie Lentilles 6 / 4;"CALCULATE([Valeur entreprise], 'Calendrier'[Exercice] = 2022, 'Entite'[Groupe] = ""Italie"", 'Categorie'[Famille] = ""Lentilles"", 'Levier'[Valeur] = 6, 'Hypothese'[Valeur] = 4)";6721299.596814813
+Titres masqués 2022 Italie Lentilles 6 / 4;"CALCULATE(IF(ISBLANK([Valeur des titres]),1,0), 'Calendrier'[Exercice] = 2022, 'Entite'[Groupe] = ""Italie"", 'Categorie'[Famille] = ""Lentilles"", 'Levier'[Valeur] = 6, 'Hypothese'[Valeur] = 4)";1
+2022 Italie Lentilles 16 / 0;"CALCULATE([Valeur entreprise], 'Calendrier'[Exercice] = 2022, 'Entite'[Groupe] = ""Italie"", 'Categorie'[Famille] = ""Lentilles"", 'Levier'[Valeur] = 16, 'Hypothese'[Valeur] = 0)";935122.3016473386
+Titres masqués 2022 Italie Lentilles 16 / 0;"CALCULATE(IF(ISBLANK([Valeur des titres]),1,0), 'Calendrier'[Exercice] = 2022, 'Entite'[Groupe] = ""Italie"", 'Categorie'[Famille] = ""Lentilles"", 'Levier'[Valeur] = 16, 'Hypothese'[Valeur] = 0)";1
+2022 Allemagne Tous 10 / 2;"CALCULATE([Valeur entreprise], 'Calendrier'[Exercice] = 2022, 'Entite'[Groupe] = ""Allemagne"", 'Levier'[Valeur] = 10, 'Hypothese'[Valeur] = 2)";8852293.180996932
+Titres masqués 2022 Allemagne Tous 10 / 2;"CALCULATE(IF(ISBLANK([Valeur des titres]),1,0), 'Calendrier'[Exercice] = 2022, 'Entite'[Groupe] = ""Allemagne"", 'Levier'[Valeur] = 10, 'Hypothese'[Valeur] = 2)";1
+2022 Allemagne Tous 6 / 4;"CALCULATE([Valeur entreprise], 'Calendrier'[Exercice] = 2022, 'Entite'[Groupe] = ""Allemagne"", 'Levier'[Valeur] = 6, 'Hypothese'[Valeur] = 4)";33258980.074999988
+Titres masqués 2022 Allemagne Tous 6 / 4;"CALCULATE(IF(ISBLANK([Valeur des titres]),1,0), 'Calendrier'[Exercice] = 2022, 'Entite'[Groupe] = ""Allemagne"", 'Levier'[Valeur] = 6, 'Hypothese'[Valeur] = 4)";1
+2022 Allemagne Tous 16 / 0;"CALCULATE([Valeur entreprise], 'Calendrier'[Exercice] = 2022, 'Entite'[Groupe] = ""Allemagne"", 'Levier'[Valeur] = 16, 'Hypothese'[Valeur] = 0)";4627261.967747375
+Titres masqués 2022 Allemagne Tous 16 / 0;"CALCULATE(IF(ISBLANK([Valeur des titres]),1,0), 'Calendrier'[Exercice] = 2022, 'Entite'[Groupe] = ""Allemagne"", 'Levier'[Valeur] = 16, 'Hypothese'[Valeur] = 0)";1
+2022 Tous Objectifs 10 / 2;"CALCULATE([Valeur entreprise], 'Calendrier'[Exercice] = 2022, 'Categorie'[Famille] = ""Objectifs"", 'Levier'[Valeur] = 10, 'Hypothese'[Valeur] = 2)";13817066.827589067
+2022 Tous Objectifs 6 / 4;"CALCULATE([Valeur entreprise], 'Calendrier'[Exercice] = 2022, 'Categorie'[Famille] = ""Objectifs"", 'Levier'[Valeur] = 6, 'Hypothese'[Valeur] = 4)";51912147.611673996
+2022 Tous Objectifs 16 / 0;"CALCULATE([Valeur entreprise], 'Calendrier'[Exercice] = 2022, 'Categorie'[Famille] = ""Objectifs"", 'Levier'[Valeur] = 16, 'Hypothese'[Valeur] = 0)";7222443.555572171
+2024 Tous Tous 10 / 2;CALCULATE([Valeur entreprise], 'Calendrier'[Exercice] = 2024, 'Levier'[Valeur] = 10, 'Hypothese'[Valeur] = 2);39030229.12298508
+Complément 2024 Tous Tous 10 / 2;CALCULATE([Valeur des titres], 'Calendrier'[Exercice] = 2024, 'Levier'[Valeur] = 10, 'Hypothese'[Valeur] = 2);33530229.12298508
+2024 Tous Tous 6 / 4;CALCULATE([Valeur entreprise], 'Calendrier'[Exercice] = 2024, 'Levier'[Valeur] = 6, 'Hypothese'[Valeur] = 4);146640603.30837956
+Complément 2024 Tous Tous 6 / 4;CALCULATE([Valeur des titres], 'Calendrier'[Exercice] = 2024, 'Levier'[Valeur] = 6, 'Hypothese'[Valeur] = 4);141140603.30837956
+2024 Tous Tous 16 / 0;CALCULATE([Valeur entreprise], 'Calendrier'[Exercice] = 2024, 'Levier'[Valeur] = 16, 'Hypothese'[Valeur] = 0);20401842.903367955
+Complément 2024 Tous Tous 16 / 0;CALCULATE([Valeur des titres], 'Calendrier'[Exercice] = 2024, 'Levier'[Valeur] = 16, 'Hypothese'[Valeur] = 0);14901842.903367955
+2024 Italie Lentilles 10 / 2;"CALCULATE([Valeur entreprise], 'Calendrier'[Exercice] = 2024, 'Entite'[Groupe] = ""Italie"", 'Categorie'[Famille] = ""Lentilles"", 'Levier'[Valeur] = 10, 'Hypothese'[Valeur] = 2)";1973292.2364998194
+Titres masqués 2024 Italie Lentilles 10 / 2;"CALCULATE(IF(ISBLANK([Valeur des titres]),1,0), 'Calendrier'[Exercice] = 2024, 'Entite'[Groupe] = ""Italie"", 'Categorie'[Famille] = ""Lentilles"", 'Levier'[Valeur] = 10, 'Hypothese'[Valeur] = 2)";1
+2024 Italie Lentilles 6 / 4;"CALCULATE([Valeur entreprise], 'Calendrier'[Exercice] = 2024, 'Entite'[Groupe] = ""Italie"", 'Categorie'[Famille] = ""Lentilles"", 'Levier'[Valeur] = 6, 'Hypothese'[Valeur] = 4)";7413862.807524921
+Titres masqués 2024 Italie Lentilles 6 / 4;"CALCULATE(IF(ISBLANK([Valeur des titres]),1,0), 'Calendrier'[Exercice] = 2024, 'Entite'[Groupe] = ""Italie"", 'Categorie'[Famille] = ""Lentilles"", 'Levier'[Valeur] = 6, 'Hypothese'[Valeur] = 4)";1
+2024 Italie Lentilles 16 / 0;"CALCULATE([Valeur entreprise], 'Calendrier'[Exercice] = 2024, 'Entite'[Groupe] = ""Italie"", 'Categorie'[Famille] = ""Lentilles"", 'Levier'[Valeur] = 16, 'Hypothese'[Valeur] = 0)";1031477.373208561
+Titres masqués 2024 Italie Lentilles 16 / 0;"CALCULATE(IF(ISBLANK([Valeur des titres]),1,0), 'Calendrier'[Exercice] = 2024, 'Entite'[Groupe] = ""Italie"", 'Categorie'[Famille] = ""Lentilles"", 'Levier'[Valeur] = 16, 'Hypothese'[Valeur] = 0)";1
+2024 Allemagne Tous 10 / 2;"CALCULATE([Valeur entreprise], 'Calendrier'[Exercice] = 2024, 'Entite'[Groupe] = ""Allemagne"", 'Levier'[Valeur] = 10, 'Hypothese'[Valeur] = 2)";10205671.227780085
+Titres masqués 2024 Allemagne Tous 10 / 2;"CALCULATE(IF(ISBLANK([Valeur des titres]),1,0), 'Calendrier'[Exercice] = 2024, 'Entite'[Groupe] = ""Allemagne"", 'Levier'[Valeur] = 10, 'Hypothese'[Valeur] = 2)";1
+2024 Allemagne Tous 6 / 4;"CALCULATE([Valeur entreprise], 'Calendrier'[Exercice] = 2024, 'Entite'[Groupe] = ""Allemagne"", 'Levier'[Valeur] = 6, 'Hypothese'[Valeur] = 4)";38343761.22397159
+Titres masqués 2024 Allemagne Tous 6 / 4;"CALCULATE(IF(ISBLANK([Valeur des titres]),1,0), 'Calendrier'[Exercice] = 2024, 'Entite'[Groupe] = ""Allemagne"", 'Levier'[Valeur] = 6, 'Hypothese'[Valeur] = 4)";1
+2024 Allemagne Tous 16 / 0;"CALCULATE([Valeur entreprise], 'Calendrier'[Exercice] = 2024, 'Entite'[Groupe] = ""Allemagne"", 'Levier'[Valeur] = 16, 'Hypothese'[Valeur] = 0)";5334698.406624859
+Titres masqués 2024 Allemagne Tous 16 / 0;"CALCULATE(IF(ISBLANK([Valeur des titres]),1,0), 'Calendrier'[Exercice] = 2024, 'Entite'[Groupe] = ""Allemagne"", 'Levier'[Valeur] = 16, 'Hypothese'[Valeur] = 0)";1
+2024 Tous Objectifs 10 / 2;"CALCULATE([Valeur entreprise], 'Calendrier'[Exercice] = 2024, 'Categorie'[Famille] = ""Objectifs"", 'Levier'[Valeur] = 10, 'Hypothese'[Valeur] = 2)";15699398.109751536
+2024 Tous Objectifs 6 / 4;"CALCULATE([Valeur entreprise], 'Calendrier'[Exercice] = 2024, 'Categorie'[Famille] = ""Objectifs"", 'Levier'[Valeur] = 6, 'Hypothese'[Valeur] = 4)";58984260.71592394
+2024 Tous Objectifs 16 / 0;"CALCULATE([Valeur entreprise], 'Calendrier'[Exercice] = 2024, 'Categorie'[Famille] = ""Objectifs"", 'Levier'[Valeur] = 16, 'Hypothese'[Valeur] = 0)";8206373.908370387
+2025 Tous Tous 10 / 2;CALCULATE([Valeur entreprise], 'Calendrier'[Exercice] = 2025, 'Levier'[Valeur] = 10, 'Hypothese'[Valeur] = 2);41080531.97009164
+Complément 2025 Tous Tous 10 / 2;CALCULATE([Valeur des titres], 'Calendrier'[Exercice] = 2025, 'Levier'[Valeur] = 10, 'Hypothese'[Valeur] = 2);35580531.97009164
+2025 Tous Tous 6 / 4;CALCULATE([Valeur entreprise], 'Calendrier'[Exercice] = 2025, 'Levier'[Valeur] = 6, 'Hypothese'[Valeur] = 4);154343802.93647337
+Complément 2025 Tous Tous 6 / 4;CALCULATE([Valeur des titres], 'Calendrier'[Exercice] = 2025, 'Levier'[Valeur] = 6, 'Hypothese'[Valeur] = 4);148843802.93647337
+2025 Tous Tous 16 / 0;CALCULATE([Valeur entreprise], 'Calendrier'[Exercice] = 2025, 'Levier'[Valeur] = 16, 'Hypothese'[Valeur] = 0);21473575.187059894
+Complément 2025 Tous Tous 16 / 0;CALCULATE([Valeur des titres], 'Calendrier'[Exercice] = 2025, 'Levier'[Valeur] = 16, 'Hypothese'[Valeur] = 0);15973575.187059894
+2025 Italie Lentilles 10 / 2;"CALCULATE([Valeur entreprise], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Italie"", 'Categorie'[Famille] = ""Lentilles"", 'Levier'[Valeur] = 10, 'Hypothese'[Valeur] = 2)";1981344.3718785932
+Titres masqués 2025 Italie Lentilles 10 / 2;"CALCULATE(IF(ISBLANK([Valeur des titres]),1,0), 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Italie"", 'Categorie'[Famille] = ""Lentilles"", 'Levier'[Valeur] = 10, 'Hypothese'[Valeur] = 2)";1
+2025 Italie Lentilles 6 / 4;"CALCULATE([Valeur entreprise], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Italie"", 'Categorie'[Famille] = ""Lentilles"", 'Levier'[Valeur] = 6, 'Hypothese'[Valeur] = 4)";7444115.512066921
+Titres masqués 2025 Italie Lentilles 6 / 4;"CALCULATE(IF(ISBLANK([Valeur des titres]),1,0), 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Italie"", 'Categorie'[Famille] = ""Lentilles"", 'Levier'[Valeur] = 6, 'Hypothese'[Valeur] = 4)";1
+2025 Italie Lentilles 16 / 0;"CALCULATE([Valeur entreprise], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Italie"", 'Categorie'[Famille] = ""Lentilles"", 'Levier'[Valeur] = 16, 'Hypothese'[Valeur] = 0)";1035686.3774784757
+Titres masqués 2025 Italie Lentilles 16 / 0;"CALCULATE(IF(ISBLANK([Valeur des titres]),1,0), 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Italie"", 'Categorie'[Famille] = ""Lentilles"", 'Levier'[Valeur] = 16, 'Hypothese'[Valeur] = 0)";1
+2025 Allemagne Tous 10 / 2;"CALCULATE([Valeur entreprise], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Allemagne"", 'Levier'[Valeur] = 10, 'Hypothese'[Valeur] = 2)";10977880.720936447
+Titres masqués 2025 Allemagne Tous 10 / 2;"CALCULATE(IF(ISBLANK([Valeur des titres]),1,0), 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Allemagne"", 'Levier'[Valeur] = 10, 'Hypothese'[Valeur] = 2)";1
+2025 Allemagne Tous 6 / 4;"CALCULATE([Valeur entreprise], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Allemagne"", 'Levier'[Valeur] = 6, 'Hypothese'[Valeur] = 4)";41245032.07226958
+Titres masqués 2025 Allemagne Tous 6 / 4;"CALCULATE(IF(ISBLANK([Valeur des titres]),1,0), 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Allemagne"", 'Levier'[Valeur] = 6, 'Hypothese'[Valeur] = 4)";1
+2025 Allemagne Tous 16 / 0;"CALCULATE([Valeur entreprise], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Allemagne"", 'Levier'[Valeur] = 16, 'Hypothese'[Valeur] = 0)";5738346.991884833
+Titres masqués 2025 Allemagne Tous 16 / 0;"CALCULATE(IF(ISBLANK([Valeur des titres]),1,0), 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Allemagne"", 'Levier'[Valeur] = 16, 'Hypothese'[Valeur] = 0)";1
+2025 Tous Objectifs 10 / 2;"CALCULATE([Valeur entreprise], 'Calendrier'[Exercice] = 2025, 'Categorie'[Famille] = ""Objectifs"", 'Levier'[Valeur] = 10, 'Hypothese'[Valeur] = 2)";17102118.4694664
+2025 Tous Objectifs 6 / 4;"CALCULATE([Valeur entreprise], 'Calendrier'[Exercice] = 2025, 'Categorie'[Famille] = ""Objectifs"", 'Levier'[Valeur] = 6, 'Hypothese'[Valeur] = 4)";64254426.032488756
+2025 Tous Objectifs 16 / 0;"CALCULATE([Valeur entreprise], 'Calendrier'[Exercice] = 2025, 'Categorie'[Famille] = ""Objectifs"", 'Levier'[Valeur] = 16, 'Hypothese'[Valeur] = 0)";8939602.512437306
+Valeurs par défaut;CALCULATE([Valeur entreprise], 'Calendrier'[Exercice] = 2025);41080531.97009164
+DCF sur plusieurs exercices masqué;IF(ISBLANK([Valeur entreprise]),1,0);1
+Détections retenues;[Détections retenues];77.0
+Précision du modèle;[Précision du modèle];0.29615385
+Rappel du modèle;[Rappel du modèle];0.31687243
+Résultat du modèle Logistique;"CALCULATE([Détectés], 'Revue'[Methode] = ""Logistique"")";77.0
+Résultat du modèle Gradient;"CALCULATE([Détectés], 'Revue'[Methode] = ""Gradient"")";71.0
+Résultat du modèle Neurones;"CALCULATE([Détectés], 'Revue'[Methode] = ""Neurones"")";56.0
+Classement mensuel;[Revue mensuelle retenue];74

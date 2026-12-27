@@ -1,0 +1,5 @@
+Aissatou Diallo / Capital Advisory / Archive des contrôles V2
+
+01_BI/P/Aissatou_Diallo_CA.pbip 7 tables, 6 relations, 48 mesures, 4 rôles.
+7 pages, 126 objets, 5 signets, 134 références visuelles examinées.
+Structure hors Desktop uniquement. Aucun calcul DAX ni contrôle de sécurité effectif.

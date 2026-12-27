@@ -1,0 +1,33 @@
+ID,Mois,Groupe,Famille,Alertes,Delai,Litiges,ClientAge,Cible,CA,EBITDA,Retard,Motif
+12,2022-01,France,Lentilles,17,56,2,3,0,2887,555,0,Doublon
+13,2022-01,France,Lentilles,3,52,4,11,0,11293,2083,0,Doublon
+14,2022-01,France,Lentilles,10,47,3,9,0,12393,1766,0,Doublon
+15,2022-01,France,Lentilles,17,35,4,7,0,13710,2747,0,Doublon
+16,2022-01,France,Lentilles,1,21,0,8,0,12350,2343,0,Doublon
+17,2022-01,France,Lentilles,3,16,1,6,0,8950,1351,0,Doublon
+18,2022-01,France,Lentilles,49,42,3,8,0,9048,1937,0,Doublon
+19,2022-01,France,Capteurs,3,39,1,3,0,7739,1465,0,Doublon
+20,2022-01,France,Capteurs,2,35,5,7,0,4012,841,0,Doublon
+21,2022-01,France,Capteurs,17,45,1,6,0,14396,2670,0,Doublon
+22,2022-01,France,Capteurs,32,35,1,8,0,14682,3454,0,Doublon
+23,2022-01,France,Capteurs,2,41,3,13,0,14993,2573,0,Doublon
+24,2022-01,France,Capteurs,10,41,2,1,0,10367,2244,0,Doublon
+25,2022-01,France,Capteurs,4,37,0,0,0,3702,868,0,Doublon
+26,2022-01,France,Capteurs,41,35,3,10,0,8109,1774,0,Doublon
+27,2022-01,France,Capteurs,18,40,3,10,0,5104,1039,0,Doublon
+28,2022-01,France,Capteurs,26,38,4,0,1,9177,1545,9177,Doublon
+29,2022-01,France,Capteurs,16,44,0,1,0,9187,1458,0,Doublon
+30,2022-01,France,Capteurs,41,29,0,4,0,14276,2890,0,Doublon
+31,2022-01,France,Capteurs,10,25,0,9,0,12872,3298,0,Doublon
+32,2022-01,France,Capteurs,6,20,1,5,0,8938,1797,0,Doublon
+33,2022-01,France,Capteurs,7,28,0,13,0,7308,1260,0,Doublon
+34,2022-01,France,Capteurs,2,58,0,7,0,6875,1484,0,Doublon
+-1,2022-01,France,Lentilles,-5,24,0,4,0,7069,1455,0,Hors domaine
+-2,2022-01,France,Lentilles,-5,47,1,5,0,12010,1640,0,Hors domaine
+-3,2022-01,France,Lentilles,-5,18,3,6,0,7751,1279,0,Hors domaine
+-4,2022-01,France,Lentilles,-5,41,3,2,0,10124,1039,0,Hors domaine
+-5,2022-01,France,Lentilles,-5,49,3,6,0,4629,1002,0,Hors domaine
+-6,2022-01,France,Lentilles,-5,18,0,14,0,5610,1098,0,Hors domaine
+-7,2022-01,France,Lentilles,-5,45,0,8,0,7002,1937,0,Hors domaine
+-8,2022-01,France,Lentilles,-5,31,3,1,0,2100,406,0,Hors domaine
+-9,2022-01,France,Lentilles,-5,42,1,4,0,3574,811,0,Hors domaine
